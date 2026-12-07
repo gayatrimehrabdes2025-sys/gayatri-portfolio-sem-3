@@ -1,0 +1,358 @@
+/* =========================================================================
+   Gayatri Mehra – Portfolio
+   All values below come from the Figma "Copy as CSS" export of
+   "portfolio page 2" (1440px artboard). Positions are absolute, in px,
+   relative to that artboard; script.js scales it down on narrow screens.
+   ========================================================================= */
+
+:root {
+  /* Colours (Figma fills) */
+  --white:  #FFFFFF;   /* page background                    */
+  --cream:  #FFF4E6;   /* Rectangle 41 – band behind Projects */
+  --yellow: #FFD400;   /* Rectangles 44–47 – label bars       */
+  --orange: #FF4F1F;   /* headings, "M E H R A"               */
+  --blue:   #2B4BFF;   /* "G A Y A T R I", ABOUT ME, captions */
+  --black:  #000000;
+  --nav:    #D9D9D9;   /* Rectangle 1 – nav bar               */
+  --divider: rgba(0, 0, 0, 0.4);
+
+  /* Image style (Figma: stroke 2px inside, radius 20, two drop shadows) */
+  --img-border: 2px solid #000000;
+  --img-radius: 20px;
+  --img-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2), 8px 8px 0px #000000;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --hover-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* ease-out, 400ms – matches the Figma "Image Hover" component */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: "Intel One Mono", monospace;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Font families ---------- */
+.mono { font-family: "Intel One Mono", monospace; }
+.mont { font-family: "Montserrat Alternates", sans-serif; }
+
+/* ---------- Artboard ---------- */
+.wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 10687px;            /* bottom of the last divider (10509 + 178) */
+  transform: translateX(-50%);
+  transform-origin: top center;
+  background: var(--white);
+  overflow: hidden;           /* clips Rectangle 35, which runs to 1451px */
+}
+
+.a { position: absolute; }
+
+/* ---------- Fixed header (Figma: Rectangle 1, nav items and the top divider are fixed) ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.header-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 72px;
+  transform: translateX(-50%);
+  transform-origin: top center;
+}
+
+.nav {
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 72px;
+  background: var(--nav);
+  border: 2px solid var(--black);
+  pointer-events: auto;
+}
+
+.nav-link {
+  font-family: "Intel One Mono", monospace;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--black);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Nav positions are relative to the page, so offset the 2px nav border */
+.nav .nav-link { margin: -2px 0 0 -2px; }
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 32px;
+  height: 2px;
+  width: 0;
+  background: currentColor;
+  transition: width 0.35s var(--ease);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after { width: 100%; }
+
+/* ---------- Typography ---------- */
+.name {                       /* G A Y A T R I / M E H R A */
+  font-family: "Intel One Mono", monospace;
+  font-weight: 400;
+  font-size: 96px;
+  line-height: 132px;
+  white-space: nowrap;
+}
+/* .name.blue   { color: var(--blue); }
+.name.orange { color: var(--orange); } */
+.name {
+  z-index: 3;                 /* always above the hero photo, as in Figma */
+  pointer-events: none;       /* lets hover/clicks pass through to the photo */
+}
+.hero-photo { z-index: 1; }
+.name.blue   { color: var(--blue); }
+.name.orange { color: var(--orange); }
+
+.heading {                    /* PROJECTS / PROCESS WORK / EXPERIENCE */
+  font-family: "Montserrat Alternates", sans-serif;
+  font-weight: 400;
+  font-size: 96px;
+  line-height: 117px;
+  color: var(--orange);
+  text-align: center;
+  white-space: nowrap;
+}
+.heading.left { text-align: left; }   /* EXPERIENCE has no centre alignment in Figma */
+
+.about-label {                /* ABOUT ME */
+  font-family: "Montserrat Alternates", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--blue);
+}
+
+.explain-title {              /* Explanation */
+  font-family: "Intel One Mono", monospace;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 88px;
+  color: var(--blue);
+}
+
+.text {                       /* all 20px body copy */
+  font-family: "Intel One Mono", monospace;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--black);
+}
+.text strong { font-weight: 700; }
+.text.info  { color: var(--blue); }   /* Duration / Goal blocks */
+.text.bold  { font-weight: 700; }     /* Experience paragraph   */
+
+.contact-line {
+  font-family: "Intel One Mono", monospace;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 33px;
+  color: var(--white);
+  white-space: pre;           /* keeps the 3 spaces in "Email   -" */
+}
+
+/* ---------- Surfaces ---------- */
+.band   { background: var(--cream); }
+.bar    { background: var(--yellow); }
+.footer { background: var(--black); }
+
+/* ---------- Dividers (Figma: cuida:divider-outline, 178 × 178) ----------
+   Only the vector bar is visible. Two vector insets exist in the file. */
+.divider {
+  width: 178px;
+  height: 178px;
+  pointer-events: none;
+}
+.divider::before {
+  content: "";
+  position: absolute;
+  background: var(--divider);
+  border-radius: 999px;       /* rounded ends of the outline icon */
+  left: 8.43%;  right: 8.24%;  top: 46.07%; bottom: 45.6%;
+}
+.divider.v1::before {         /* the two at 631px use this inset */
+  left: 8.33%;  right: 8.33%;  top: 48.64%; bottom: 43.02%;
+}
+
+/* ---------- Images ----------
+   .shot  = positioned wrapper (handles the scroll reveal)
+   .frame = border, radius, shadow and hover zoom
+   .fit   = image fitted inside the box on white (Figma "Fit")
+   default = image fills and crops to the box (Figma "Fill")              */
+.shot { display: block; }
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: var(--img-border);
+  border-radius: var(--img-radius);
+  box-shadow: var(--img-shadow);
+  background: var(--white);
+  transition: transform 0.4s var(--hover-ease);
+}
+
+/* Placeholder label – shows until the real image loads */
+.frame::before {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font: 14px/1.3 "Intel One Mono", monospace;
+  color: #888;
+  background: #EDEDED;
+}
+
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+.frame.fit img { object-fit: contain; background: var(--white); }
+
+/* Hero photo: no border, shadow or radius in Figma */
+.frame.plain {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Experience image: radius 47, no border or shadow in Figma */
+.frame.exp {
+  border: 0;
+  border-radius: 47px;
+  box-shadow: none;
+}
+
+/* Hover zoom (3%) on images */
+.shot:hover .frame,
+.shot:focus-visible .frame { transform: scale(1.03); }
+.shot { cursor: pointer; }
+
+/* ---------- Social icons ---------- */
+.social {
+  display: block;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+.social img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.social::before {             /* placeholder label until the icon loads */
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 14px/1 "Intel One Mono", monospace;
+  color: #888;
+}
+.social:hover { opacity: 0.5; }
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s var(--ease);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.delay-1 { transition-delay: 0.12s; }
+.delay-2 { transition-delay: 0.24s; }
+
+/* ---------- Intro cover (Figma: "portfolio page 1") ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.intro.done {
+  opacity: 0;
+  visibility: hidden;
+}
+.intro-text {
+  font-size: clamp(36px, 7vw, 96px);
+  letter-spacing: 0.08em;
+  color: var(--black);
+  animation: introIn 1.1s var(--ease) both;
+}
+@keyframes introIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .frame,
+  .nav-link::after,
+  .intro,
+  .intro-text {
+    transition: none !important;
+    animation: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

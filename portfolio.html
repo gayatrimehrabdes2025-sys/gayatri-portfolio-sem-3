@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gayatri Mehra | UX/UI Portfolio</title>
+
+  <!-- Fonts used in the Figma design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono:wght@400;700&family=Montserrat+Alternates:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    IMAGE PLACEHOLDERS
+    Put your images in an "images" folder next to this file using these names
+    (or change the src paths below). Figma source for each:
+
+    hero.png        – "image 1" (profile photo)
+    project-1.png   – Screenshot 2026-08-25 143446 (Anatomy of Letters)  – also used in Process Work 1
+    project-2.png   – Screenshot 2026-08-24 163909 (Blind Date)          – also used in Process Work 2
+    project-3.png   – Screenshot 2026-11-29 183340 (gold card)
+    project-4.png   – Screenshot 2026-10-17 141930 (Child Labour poster) – also used in Process Work 4
+    process-1a.png  – Rectangle 5  (Process Work 1, top-left square)
+    process-1b.png  – Rectangle 6  (Process Work 1, right square)
+    process-1d.png  – Rectangle 10 – Screenshot 2026-11-22 173632
+    process-2a.png  – Rectangle 11 – Screenshot 2026-11-22 173654
+    process-2b.png  – Rectangle 12 (Process Work 2, right square)
+    process-2d.png  – Rectangle 14 – Screenshot 2026-08-25 154006
+    process-3a.png  – Rectangle 15 – Screenshot 2026-11-29 165242
+    process-3b.png  – Rectangle 16 – Screenshot 2026-11-29 180704
+    process-3c.png  – Rectangle 17 – Screenshot 2026-11-22 142159
+    process-3d.png  – Rectangle 18 – Screenshot 2026-11-30 031409
+    process-3e.png  – Rectangle 40 – Screenshot 2026-11-30 031136
+    process-4b.png  – Rectangle 39 – Screenshot 2026-10-08 121108
+    experience.png  – Screenshot 2026-11-22 173921 (Build Fast logo)
+    linkedin.png / instagram.png / behance.png – footer icons
+  -->
+
+  <!-- Intro cover (Figma: "portfolio page 1") -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <span class="mono intro-text">G A Y A T R I</span>
+  </div>
+
+  <!-- Fixed header: nav bar + the divider under it (fixed layers in Figma) -->
+  <header class="header" id="header">
+    <div class="header-stage" id="headerStage">
+      <!-- Divider sits under the nav bar in Figma's layer order -->
+      <div class="a divider v1" style="left:631px;top:-89px"></div>
+      <nav class="a nav" aria-label="Main">
+        <a class="a nav-link" href="#home"       style="left:768px;top:23px;width:54px;height:28px">Home</a>
+        <a class="a nav-link" href="#projects"   style="left:888px;top:24px;width:118px;height:42px">Projects</a>
+        <a class="a nav-link" href="#experience" style="left:1065px;top:24px;width:155px;height:36px">Experience</a>
+        <a class="a nav-link" href="#contact"    style="left:1257px;top:24px;width:101px;height:36px">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap" id="wrap">
+    <main class="canvas" id="canvas">
+
+      <!-- Scroll targets (same targets as the Figma prototype) -->
+      <div id="home"       class="a" style="left:0;top:0;width:1px;height:1px"></div>
+      <div id="projects"   class="a" style="left:0;top:931px;width:1px;height:1px"></div>
+      <div id="process-1"  class="a" style="left:0;top:1959px;width:1px;height:1px"></div>
+      <div id="process-2"  class="a" style="left:0;top:4011px;width:1px;height:1px"></div>
+      <div id="process-3"  class="a" style="left:0;top:6060px;width:1px;height:1px"></div>
+      <div id="process-4"  class="a" style="left:0;top:8107px;width:1px;height:1px"></div>
+      <div id="experience" class="a" style="left:0;top:9264px;width:1px;height:1px"></div>
+      <div id="contact"    class="a" style="left:0;top:10368px;width:1px;height:1px"></div>
+
+      <!-- Rectangle 41: cream band behind Projects + Process Work 1 -->
+      <div class="a band" style="left:0;top:1024px;width:1440px;height:3069px"></div>
+
+      <!-- ================= HERO ================= -->
+      <!-- Hero photo sits BELOW the name text in Figma's layer order -->
+      <div class="a shot reveal delay-2" style="left:711.65px;top:201px;width:709.16px;height:710.31px">
+        <div class="frame plain" data-label="hero.png"><img src="Screenshot 2026-12-07 035632.png" alt="Gayatri Mehra" onerror="this.remove()"></div>
+      </div>
+
+      <h1 class="a name blue reveal"          style="left:101px;top:248px;width:787px;height:188px">G A Y A T R I</h1>
+      <h1 class="a name orange reveal delay-1" style="left:125px;top:393px;width:787px;height:188px">M E H R A</h1>
+
+      <p class="a about-label reveal" style="left:70px;top:634px;width:161px;height:38px">ABOUT ME</p>
+      <p class="a text reveal" style="left:70px;top:672px;width:650px;height:168px">I’m Gayatri, an aspiring UX/UI designer with a love for clean, thoughtful design. I care about how things feel as much as how they look, and I’m passionate about creating experiences that are simple, intuitive, and human.</p>
+
+      <div class="a divider v1" style="left:631px;top:931px"></div>
+
+      <!-- ================= PROJECTS ================= -->
+      <h2 class="a heading reveal" style="left:495px;top:1087px;width:507px;height:188px">PROJECTS</h2>
+
+      <a class="a shot hover reveal delay-1" href="#process-1" style="left:179px;top:1243px;width:385px;height:316px" aria-label="Project 1 – Understanding the anatomy of letters">
+        <div class="frame" data-label="project-1.png"><img src="Screenshot 2026-08-25 143506.png" alt="" onerror="this.remove()"></div>
+      </a>
+      <a class="a shot hover reveal delay-2" href="#process-2" style="left:854px;top:1238px;width:357px;height:322px" aria-label="Project 2 – Understanding font family">
+        <div class="frame" data-label="project-2.png"><img src="Screenshot 2026-08-25 143430.png" alt="" onerror="this.remove()"></div>
+      </a>
+      <a class="a shot hover reveal delay-1" href="#process-3" style="left:180px;top:1641px;width:384px;height:294px" aria-label="Project 3 – 16 card puzzle">
+        <div class="frame" data-label="project-3.png"><img src="Screenshot 2026-11-29 183340.png" alt="" onerror="this.remove()"></div>
+      </a>
+      <a class="a shot hover reveal delay-2" href="#process-4" style="left:854px;top:1641px;width:379px;height:306px" aria-label="Project 4 – Child labour poster">
+        <div class="frame" data-label="project-4.png"><img src="Screenshot 2026-10-17 141930.png" alt="" onerror="this.remove()"></div>
+      </a>
+
+      <!-- Yellow label bars (Rectangles 44–47) -->
+      <div class="a bar reveal" style="left:122px;top:1584px;width:524px;height:31px"></div>
+      <div class="a bar reveal" style="left:798px;top:1584px;width:524px;height:31px"></div>
+      <div class="a bar reveal" style="left:134px;top:1968px;width:524px;height:31px"></div>
+      <div class="a bar reveal" style="left:798px;top:1968px;width:524px;height:31px"></div>
+
+      <!-- Project labels -->
+      <span class="a text reveal" style="left:143px;top:1584px;width:93.48px">1)</span>
+      <span class="a text reveal" style="left:180px;top:1584px;width:450.52px">UNDERSTANDING THE ANATOMY OF LETTERS</span>
+      <span class="a text reveal" style="left:872px;top:1584px;width:60.67px">2)</span>
+      <span class="a text reveal" style="left:919.82px;top:1584px;width:313.18px">UNDERSTANDING FONT FAMILY</span>
+      <span class="a text reveal" style="left:252px;top:1967px;width:75px">3)</span>
+      <span class="a text reveal" style="left:307px;top:1968px;width:226px">16 CARD PUZZLE</span>
+      <span class="a text reveal" style="left:902px;top:1965px;width:35px">4)</span>
+      <span class="a text reveal" style="left:951px;top:1968px;width:238px">CHILD LABOUR POSTER</span>
+
+      <div class="a divider" style="left:662px;top:1959px"></div>
+
+      <!-- ================= PROCESS WORK 1 – Anatomy of letters ================= -->
+      <h3 class="a heading reveal" style="left:323px;top:2132px;width:1004px;height:188px">PROCESS WORK</h3>
+
+      <div class="a shot reveal" style="left:126px;top:2320px;width:345px;height:345px">
+        <div class="frame fit" data-label="process-1a.png"><img src="Screenshot 2026-08-24 123323.png" alt="" onerror="this.remove()"></div>
+      </div>
+      <p class="a text info reveal" style="left:586px;top:2369px;width:708px;height:250px"><strong>Duration:</strong> 3 Months<br><br>&zwj;<strong>Goal:</strong><br>To understand the anatomy of letterforms and the fundamentals of typography by transforming individual letter parts into expressive visual compositions. This college assignment focused on exploring how elements such as stems, bowls, loops, ears, and bars contribute to both readability and visual communication.</p>
+
+      <div class="a shot reveal delay-1" style="left:982px;top:2665px;width:345px;height:345px">
+        <div class="frame fit" data-label="process-1b.png"><img src="Screenshot 2026-08-24 123323.png" alt="" onerror="this.remove()"></div>
+      </div>
+      <p class="a text reveal" style="left:175px;top:2732px;width:753px;height:250px">This project challenged me to look beyond letters as characters and see them as visual building blocks. By combining different anatomical parts of letterforms, I created illustrations that made typography more engaging while strengthening my understanding of letter structure and form.</p>
+
+      <div class="a divider" style="left:662px;top:2986px"></div>
+
+      <h4 class="a explain-title reveal" style="left:662px;top:3179px;width:516px;height:88px">Explanation</h4>
+      <div class="a shot reveal" style="left:126px;top:3249px;width:478px;height:762px">
+        <div class="frame fit" data-label="project-1.png"><img src="Screenshot 2026-08-25 143506.png" alt="" onerror="this.remove()"></div>
+      </div>
+      <p class="a text reveal" style="left:662px;top:3305px;width:721px;height:392px">This project was created in Adobe Illustrator as part of a typography assignment to explore the anatomy of letterforms through visual storytelling. Instead of using traditional diagrams, I transformed letters such as <strong>G, D, E,</strong> and <strong>A</strong> into a playful, calligram-inspired illustration of a human face, with the <strong>G</strong> functioning as a pair of goggles. By incorporating key typographic elements like the <strong>stem, bar, ear, leg, bowl,</strong> and <strong>loop</strong> into the composition, the design makes learning the structure of letters more engaging and memorable. The use of humour and familiar imagery helps the audience connect with the visual while gaining a deeper understanding of typography.</p>
+      <div class="a shot reveal delay-1" style="left:677px;top:3697px;width:664px;height:314px">
+        <div class="frame fit" data-label="process-1d.png"><img src="Screenshot 2026-08-24 142553.png" alt="" onerror="this.remove()"></div>
+      </div>
+
+      <div class="a divider" style="left:662px;top:4011px"></div>
+
+      <!-- ================= PROCESS WORK 2 – Font family ================= -->
+      <h3 class="a heading reveal" style="left:323px;top:4184px;width:1004px;height:188px">PROCESS WORK</h3>
+
+      <div class="a shot reveal" style="left:126px;top:4372px;width:345px;height:345px">
+        <div class="frame" data-label="process-2a.png"><img src="Screenshot 2026-08-18 230135.png" alt="" onerror="this.remove()"></div>
+      </div>
+      <p class="a text info reveal" style="left:528px;top:4439px;width:763px;height:262px"><strong>Duration:</strong> 3 Months<br><br>&zwj;<strong>Goal &amp; Explanation:</strong><br>This typography assignment focused on understanding <strong>font families</strong> and how contrasting typefaces can complement one another to create hierarchy, balance, and visual harmony. Using Adobe Illustrator, I developed a conceptual composition titled <strong>Blind Date</strong>, where <strong>Helvetica</strong> and <strong>Garamond</strong> were personified as two individuals meeting for the first time.</p>
+
+      <p class="a text reveal" style="left:175px;top:4784px;width:753px;height:250px">The project began with researching different font families and understanding their visual characteristics, personalities, and functions. After studying the contrast between serif and sans-serif typefaces, I selected <strong>Helvetica</strong> and <strong>Garamond</strong> as the primary fonts and developed the concept of a "blind date" to represent how contrasting typefaces can complement one another. Initial sketches were created to explore the composition, poses, and dialogue before moving to the digital stage</p>
+      <div class="a shot reveal delay-1" style="left:982px;top:4717px;width:345px;height:345px">
+        <div class="frame fit" data-label="process-2b.png"><img src="Screenshot 2026-08-25 154016.png" alt="" onerror="this.remove()"></div>
+      </div>
+
+      <div class="a divider" style="left:662px;top:5038px"></div>
+
+      <div class="a shot reveal" style="left:126px;top:5298px;width:478px;height:762px">
+        <div class="frame fit" data-label="project-2.png"><img src="Screenshot 2026-08-25 143430.png" alt="" onerror="this.remove()"></div>
+      </div>
+      <p class="a text reveal" style="left:680px;top:5423px;width:690px;height:307px">The final artwork was designed in <strong>Adobe Illustrator</strong>, where the characters and supporting elements were constructed entirely from typography. Careful attention was given to hierarchy, spacing, alignment, and balance to ensure the composition remained visually engaging while clearly communicating the relationship between the two font families. The design was then refined through adjustments to layout, typography, and overall visual harmony.</p>
+      <div class="a shot reveal delay-1" style="left:677px;top:5746px;width:664px;height:314px">
+        <div class="frame" data-label="process-2d.png"><img src="Screenshot 2026-08-25 154006.png" alt="" onerror="this.remove()"></div>
+      </div>
+
+      <div class="a divider" style="left:662px;top:6060px"></div>
+
+      <!-- ================= PROCESS WORK 3 – 16 card puzzle ================= -->
+      <h3 class="a heading reveal" style="left:323px;top:6233px;width:1004px;height:188px">PROCESS WORK</h3>
+
+      <div class="a shot reveal" style="left:126px;top:6421px;width:365px;height:690px">
+        <div class="frame" data-label="process-3a.png"><img src="Screenshot 2026-11-29 165242.png" alt="" onerror="this.remove()"></div>
+      </div>
+      <p class="a text info reveal" style="left:530px;top:6460px;width:781px;height:298px"><strong>Duration:</strong> 3 Months<br><br>&zwj;<strong>Goal &amp; Explanation:</strong><br>The goal of this project was to explore how typography can be transformed into visual imagery while designing an original typeface inspired by the flowing forms of Arabic calligraphy. I developed a custom font and used its letterforms to create expressive compositions that function as both text and image. The project culminated in a set of 16 illustrated cards (3" × 4"), with the cover showcasing the typeface itself.</p>
+      <div class="a shot reveal delay-1" style="left:530px;top:6766px;width:797px;height:345px">
+        <div class="frame fit" data-label="process-3b.png"><img src="Screenshot 2026-11-21 061409.png" alt="" onerror="this.remove()"></div>
+      </div>
+
+      <div class="a divider" style="left:662px;top:7087px"></div>
+
+      <p class="a text reveal" style="left:126px;top:7403px;width:690px;height:307px">This stage documents the evolution of the project from concept to final outcome. The grid showcases all<strong>16 interconnected cards</strong>, each designed with a consistent colour palette and typographic style so that they form a larger composition when arranged together like a puzzle. The black-and-white camel illustrations were the initial cover concepts but were rejected because they relied more on imagery than typography. Based on faculty feedback, I refined the design by emphasizing my custom typeface, resulting in a final cover that better represents the project's focus on expressive typography.</p>
+      <div class="a shot reveal" style="left:863px;top:7347px;width:478px;height:762px">
+        <div class="frame" data-label="process-3c.png"><img src="Screenshot 2026-11-30 002248.png" alt="" onerror="this.remove()"></div>
+      </div>
+      <div class="a shot reveal" style="left:126px;top:7761px;width:281px;height:314px">
+        <div class="frame" data-label="process-3d.png"><img src="Screenshot 2026-11-30 031409.png" alt="" onerror="this.remove()"></div>
+      </div>
+      <div class="a shot reveal delay-1" style="left:494px;top:7761px;width:281px;height:314px">
+        <div class="frame" data-label="process-3e.png"><img src="Screenshot 2026-11-30 031136.png" alt="" onerror="this.remove()"></div>
+      </div>
+
+      <div class="a divider" style="left:662px;top:8107px"></div>
+
+      <!-- ================= PROCESS WORK 4 – Child labour poster ================= -->
+      <h3 class="a heading reveal" style="left:323px;top:8279px;width:1004px;height:188px">PROCESS WORK</h3>
+
+      <div class="a shot reveal" style="left:126px;top:8504px;width:478px;height:762px">
+        <div class="frame" data-label="project-4.png"><img src="Screenshot 2026-10-17 141930.png" alt="" onerror="this.remove()"></div>
+      </div>
+      <p class="a text info reveal" style="left:676px;top:8504px;width:717px;height:435px"><strong>Duration:</strong> 1 Months<br><br>&zwj;<strong>Goal &amp; Explanation:</strong><br>This is a Project from my Visual Narratives class and our topic was -'child Labour'<br>The objective of this project was to create a powerful illustration that raises awareness about <strong>child labour</strong> through visual storytelling. Using bold silhouettes, strong contrast, and a limited colour palette, the artwork highlights the imbalance of power between children and forced labour. The composition was designed to communicate the emotional impact of child labour in a simple yet striking way, making it suitable for adaptation into a large-scale mural that encourages viewers to reflect on this social issue.</p>
+      <div class="a shot reveal delay-1" style="left:677px;top:8952px;width:664px;height:314px">
+        <div class="frame" data-label="process-4b.png"><img src="Screenshot 2026-10-08 121108.png" alt="" onerror="this.remove()"></div>
+      </div>
+
+      <div class="a divider" style="left:662px;top:9264px"></div>
+
+      <!-- ================= EXPERIENCE ================= -->
+      <h2 class="a heading left reveal" style="left:437px;top:9455px;width:669px;height:144px">EXPERIENCE</h2>
+
+      <div class="a shot hover reveal" style="left:60px;top:9668px;width:440px;height:530px">
+        <div class="frame exp" data-label="experience.png"><img src="Screenshot 2026-11-22 173921.png" alt="Build Fast with AI" onerror="this.remove()"></div>
+      </div>
+      <p class="a text bold reveal" style="left:528px;top:9687px;width:763px;height:550px">During my internship at Build Fast with AI, I worked on creating marketing and visual communication content that simplified complex AI concepts for a professional audience. My responsibilities included designing LinkedIn carousels, social media posts, promotional creatives, and event marketing assets using Adobe Illustrator, Canva, and other AI-powered tools. I collaborated closely with the team to develop engaging content that aligned with the brand's identity while making emerging technologies such as Generative AI and AI agents more accessible and easy to understand.Alongside design, I gained hands-on experience in content strategy, branding, and digital marketing by contributing to campaign planning, audience engagement, and visual storytelling. The internship strengthened my ability to translate technical information into clear, impactful designs while working in a fast-paced startup environment. It also enhanced my understanding of collaborative workflows, creative problem-solving, and the role of design in communicating technology-driven products and services.</p>
+
+      <div class="a divider" style="left:662px;top:10286px"></div>
+      <!-- This divider sits under the footer in Figma's layer order -->
+      <div class="a divider" style="left:662px;top:10509px"></div>
+
+      <!-- ================= CONTACT (Rectangle 35) ================= -->
+      <section class="a footer" style="left:12px;top:10383px;width:1439px;height:212px" aria-label="Contact">
+        <p class="a contact-line reveal" style="left:57px;top:54px;width:535px;height:67px">Email   - mehrageetu07@gmail.com</p>
+        <p class="a contact-line reveal delay-1" style="left:57px;top:109px;width:535px;height:67px">Contact - 9930474189</p>
+      </section>
+
+      <!-- Footer icons (positions from the Figma canvas) – add your profile URLs -->
+      <a class="a social" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"  data-label="LinkedIn"  style="left:1225px;top:10424px;width:104px;height:36px"><img src="images/linkedin.png"  alt="LinkedIn"  onerror="this.remove()"></a>
+      <a class="a social" href="#" target="_blank" rel="noopener" aria-label="Instagram" data-label="Instagram" style="left:1201px;top:10473px;width:128px;height:53px"><img src="images/instagram.png" alt="Instagram" onerror="this.remove()"></a>
+      <a class="a social" href="#" target="_blank" rel="noopener" aria-label="Behance"   data-label="Behance"   style="left:1233px;top:10520px;width:96px;height:35px"><img src="images/behance.png"   alt="Behance"   onerror="this.remove()"></a>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
